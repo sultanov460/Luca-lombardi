@@ -1,6 +1,6 @@
 "use client";
 
-import { Container } from "@/components/Container";
+import { AuthPhoto } from "@/components/AuthPhoto";
 import { firebaseAuth } from "@/lib/firebase";
 import { sendPasswordResetEmail } from "firebase/auth";
 import Link from "next/link";
@@ -59,21 +59,22 @@ export const ForgotForm = () => {
   }
 
   return (
-    <div className="pt-20 pb-30">
-      <Container>
-        <div className="w-full sm:w-150 mx-auto">
-          <div className="grid grid-cols-1 gap-5 rounded-3xl p-8 shadow-2xl">
-            <h1 className="mb-1 text-center text-4xl tracking-[2px]">
+    <div className="grid min-h-[80svh] lg:grid-cols-2">
+      <AuthPhoto />
+      <div className="gutter flex items-center py-14 md:py-20">
+        <div className="rise mx-auto w-full max-w-md">
+          <div className="grid grid-cols-1 gap-5 ">
+            <h1 className="display mb-2 text-5xl md:text-6xl">
               Forgot Password
             </h1>
 
-            <p className="text-center text-sm text-neutral-500">
+            <p className="text-soft">
               Enter your email and we&apos;ll send you a link to reset your
               password.
             </p>
 
             {errorMessage && (
-              <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+              <div role="alert" className="alert-error">
                 {errorMessage}
               </div>
             )}
@@ -90,13 +91,14 @@ export const ForgotForm = () => {
                   type="email"
                   name="email"
                   placeholder="Email"
+                  aria-label="Email"
                   value={email}
                   onChange={handleChange}
                   autoComplete="email"
-                  className="rounded-xl bg-[#f2f2f2] px-2 py-3 outline-none transition focus:ring-2 focus:ring-slate-800/10"
+                  className="field"
                 />
                 {emailError && (
-                  <span className="mt-1 text-sm text-red-500">
+                  <span className="mt-1.5 text-wine">
                     {emailError}
                   </span>
                 )}
@@ -105,7 +107,7 @@ export const ForgotForm = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="cursor-pointer rounded-3xl bg-black py-3 font-medium tracking-[2px] text-white transition xl:hover:-translate-y-[1px] xl:hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
+                className="btn w-full"
               >
                 {isSubmitting ? "Sending..." : "Send Reset Link"}
               </button>
@@ -113,7 +115,7 @@ export const ForgotForm = () => {
               <div className="text-center text-sm">
                 <Link
                   href="/login"
-                  className="text-sky-500 transition xl:hover:underline"
+                  className="link font-medium"
                 >
                   Back to Sign In
                 </Link>
@@ -121,7 +123,7 @@ export const ForgotForm = () => {
             </form>
           </div>
         </div>
-      </Container>
+      </div>
     </div>
   );
 };

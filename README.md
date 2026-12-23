@@ -39,6 +39,10 @@ This project was created to demonstrate production-level Frontend development sk
 - Categories
 - Responsive Product Grid
 
+### Wishlist
+
+- Saved pieces kept on the device
+
 ### Cart
 
 - Add to Cart

@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import "@fontsource-variable/bodoni-moda/opsz.css";
+import "@fontsource-variable/instrument-sans";
 import "./globals.css";
 
-import { TopNav } from "@/widgets/TopNav";
+import { CartDrawer } from "@/widgets/CartDrawer";
 import { Navbar } from "@/widgets/Navbar";
 import { Footer } from "@/widgets/Footer";
 
 import { Providers } from "./providers";
 import { AuthInit } from "@/components/AuthInit";
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.luca-lombardi.store"),
@@ -99,13 +95,13 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${montserrat.variable} antialiased`}>
+      <body className="antialiased">
         <Providers>
           <AuthInit />
-          <TopNav />
           <Navbar />
-          {children}
+          <main className="min-h-[60svh]">{children}</main>
           <Footer />
+          <CartDrawer />
         </Providers>
       </body>
     </html>

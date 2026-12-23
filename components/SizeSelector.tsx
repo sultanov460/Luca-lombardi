@@ -12,27 +12,36 @@ export const SizeSelector = ({
   selectedSizeId,
   onSelect,
 }: SizeSelectorProps) => {
+  const selected = sizes.find((s) => s.id === selectedSizeId);
   return (
-    <div className="mt-8">
-      <h3 className="text-sm font-semibold mb-2">Sizes</h3>
-
+    <fieldset className="mt-9">
+      <legend className="mb-3 flex w-full justify-between font-semibold">
+        Size
+        {selected && selected.stock <= 3 && (
+          <span className="font-normal text-wine">
+            Only {selected.stock} left
+          </span>
+        )}
+      </legend>
       <div className="flex flex-wrap gap-2">
         {sizes.map((size) => {
-          const isOutOfStock = size.stock === 0;
+          const soldOut = size.stock <= 0;
           const isSelected = size.id === selectedSizeId;
           return (
             <button
               key={size.id}
               type="button"
-              disabled={isOutOfStock}
+              disabled={soldOut}
+              aria-pressed={isSelected}
+              aria-label={`${size.label}${soldOut ? ", sold out" : ""}`}
               onClick={() => onSelect(size.id)}
               className={clsx(
-                "h-11 w-11 rounded-xl border text-sm font-semibold transition cursor-pointer",
+                "h-12 min-w-12 border px-3 font-medium transition-colors duration-300",
                 isSelected
-                  ? "bg-zinc-900 text-white border-zinc-900"
-                  : "bg-white text-zinc-900 border-zinc-200 hover:border-zinc-400",
-                isOutOfStock &&
-                  "cursor-not-allowed! opacity-30 hover:border-zinc-400",
+                  ? "border-ink bg-ink text-white"
+                  : "border-line hover:border-ink",
+                soldOut &&
+                  "cursor-not-allowed! border-line! text-soft/60 line-through",
               )}
             >
               {size.label}
@@ -40,6 +49,6 @@ export const SizeSelector = ({
           );
         })}
       </div>
-    </div>
+    </fieldset>
   );
 };

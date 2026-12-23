@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   title: "Search",
 };
 
+export const revalidate = 300;
+
 export default async function SearchPage() {
   const products = await getAllProducts();
 

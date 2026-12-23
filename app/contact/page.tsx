@@ -85,36 +85,36 @@ export default function Contact() {
     }
   }
   return (
-    <div>
-      <div className="flex flex-col items-center text-center gap-5 pt-20">
-        <h1 className="text-4xl font-semibold">Get In Touch With Us!</h1>
-        <p className="max-w-150">
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium
-          aspernatur blanditiis earum expedita nobis qui repellendus tenetur
-          unde ut voluptate.
+    <Container className="grid gap-12 py-12 md:py-20 lg:grid-cols-2 lg:gap-24">
+      <div>
+        <h1 className="display text-5xl md:text-8xl">Write to us</h1>
+        <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-soft">
+          Questions about a size, an order or a return? Leave a message and we
+          will reply by email.
+        </p>
+        <p className="mt-8 flex flex-col items-start gap-3 text-lg">
+          <a className="link" href="tel:+17733036006">+1 (773) 303-6006</a>
+          <a className="link" href="mailto:info@lombardi.com">info@lombardi.com</a>
         </p>
       </div>
-      <div className="pt-15 pb-30">
-        <Container>
           <form
             onSubmit={handleSubmit}
-            className="grid grid-cols-2 gap-8 shadow-2xl rounded-3xl p-8 w-full lg:w-140 mx-auto
-          "
+            className="rise grid grid-cols-2 gap-5"
           >
             <div className="flex flex-col relative col-span-2 lg:col-span-1">
               <input
                 type="text"
-                className="bg-[#f2f2f2] py-3 px-2 rounded-xl outline-none"
-                placeholder="Enter your name..."
+                className="field"
+                placeholder="Name" aria-label="Name"
                 value={formData.name}
                 onChange={handleChange}
                 name="name"
               />
               {errors.name && (
-                <span className="text-red-500 text-sm">{errors.name}</span>
+                <span className="mt-1.5 text-wine">{errors.name}</span>
               )}
             </div>
-            <div className="col-span-2 lg:col-span-1 bg-[#f2f2f2] rounded-xl px-2">
+            <div className="col-span-2 lg:col-span-1">
               <PhoneInput
                 onlyCountries={["az"]}
                 country={"az"}
@@ -122,51 +122,49 @@ export default function Contact() {
                 onChange={(value) =>
                   setFormData({ ...formData, phone: `+${value}` })
                 }
-                placeholder="Enter your phone number..."
+                placeholder="Phone"
               />
             </div>
 
             <div className="flex flex-col relative col-span-2">
               <input
                 type="email"
-                className="bg-[#f2f2f2] py-3 px-2 rounded-xl outline-none"
-                placeholder="Enter your email..."
+                className="field"
+                placeholder="Email" aria-label="Email"
                 value={formData.email}
                 onChange={handleChange}
                 name="email"
               />
               {errors.email && (
-                <span className="text-red-500 text-sm">{errors.email}</span>
+                <span className="mt-1.5 text-wine">{errors.email}</span>
               )}
             </div>
             <div className="flex flex-col gap-1 col-span-2">
               <textarea
                 value={formData.message}
-                className="bg-[#f2f2f2] py-3 px-2 rounded-xl h-40 outline-none resize-none"
+                className="field h-44 resize-none"
                 onChange={handleChange}
-                placeholder="Enter your message..."
+                placeholder="Message" aria-label="Message"
                 name="message"
               ></textarea>
               {errors.message && (
-                <span className="text-red-500 text-sm">{errors.message}</span>
+                <span className="mt-1.5 text-wine">{errors.message}</span>
               )}
             </div>
             {successMessage && (
-              <p className="text-green-500 col-span-2 text-center">
+              <p className="col-span-2 border-l-3 border-ink bg-mist px-4 py-3">
                 {successMessage}
               </p>
             )}
             {errorMessage && (
-              <p className="text-red-500 col-span-2 text-center">
+              <p className="alert-error col-span-2">
                 {errorMessage}
               </p>
             )}
-            <button className="bg-black text-white font-medium tracking-[2px] py-3 rounded-3xl cursor-pointer">
-              {isLoading ? "Sending..." : "Send"}
+            <button disabled={isLoading} className="btn col-span-2">
+              {isLoading ? "Sending" : "Send message"}
             </button>
           </form>
-        </Container>
-      </div>
-    </div>
+    </Container>
   );
 }

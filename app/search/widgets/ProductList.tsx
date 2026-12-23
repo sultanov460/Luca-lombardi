@@ -26,25 +26,20 @@ export const ProductList = ({ products }: ProductListProps) => {
     : products;
 
   return (
-    <Container className="py-10">
-      {query && (
-        <h1 className="text-2xl font-semibold mb-8 text-center">
-          Search results for{" "}
-          <span className="text-gray-900 font-bold">“{query}”</span>
-        </h1>
-      )}
-
-      {!filteredProducts.length ? (
-        <p className="text-gray-500 text-lg">
-          No products found for <span className="font-medium">“{query}”</span>
-        </p>
-      ) : (
-        <div className="flex flex-wrap gap-10">
-          {filteredProducts.map((p) => (
-            <ProductCard card={p} key={p.id} />
-          ))}
-        </div>
-      )}
+    <Container className="py-12 md:py-20">
+      <h1 className="display mb-3 text-5xl break-words md:text-7xl">
+        {query ? `“${query}”` : "Everything we have"}
+      </h1>
+      <p className="mb-10 text-lg text-soft" aria-live="polite">
+        {filteredProducts.length
+          ? `${filteredProducts.length} ${filteredProducts.length === 1 ? "piece" : "pieces"}`
+          : "Nothing matches. Try a simpler word, such as coat or dress."}
+      </p>
+      <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4">
+        {filteredProducts.map((p) => (
+          <ProductCard card={p} key={p.id} />
+        ))}
+      </div>
     </Container>
   );
 };

@@ -1,15 +1,15 @@
-import { Collections } from "@/widgets/Collections";
-import { Hero } from "@/widgets/Hero";
-import { Privacy } from "@/widgets/Privacy";
-import ProductSwiper from "@/widgets/ProductSwiper";
+import { ExclusiveStyles } from "@/widgets/ExclusiveStyles";
+import { HomeHero } from "@/widgets/HomeHero";
+import { Services } from "@/widgets/Services";
+import { WinterEdit } from "@/widgets/WinterEdit";
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Collections />
-      <ProductSwiper />
-      <Privacy />
+      <HomeHero />
+      <WinterEdit />
+      <ExclusiveStyles />
+      <Services />
     </>
   );
 }

@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { onAuthStateChanged } from "firebase/auth";
-import { firebaseAuth } from "@/lib/firebase"; // поправь путь под свой файл
+import { firebaseAuth } from "@/lib/firebase";
 import { Container } from "@/components/Container";
 
 interface OrderItem {
@@ -44,7 +45,7 @@ const statusLabels: Record<
   },
   cancelled: {
     label: "Cancelled",
-    className: "bg-gray-100 text-gray-500 border-gray-200",
+    className: "bg-gray-100 text-soft border-gray-200",
   },
 };
 
@@ -111,7 +112,7 @@ export default function OrdersPage() {
 
   if (loading) {
     return (
-      <Container className="py-20 text-center text-gray-500">
+      <Container className="py-20 text-center text-soft">
         Loading orders...
       </Container>
     );
@@ -119,8 +120,9 @@ export default function OrdersPage() {
 
   if (loggedOut) {
     return (
-      <Container className="py-20 text-center text-gray-500">
-        Sign in to view your order history.
+      <Container className="py-24 md:py-36">
+        <h1 className="display text-5xl md:text-7xl">Sign in to see your orders</h1>
+        <Link href="/login?next=/orders" className="btn mt-8">Sign in</Link>
       </Container>
     );
   }
@@ -133,15 +135,16 @@ export default function OrdersPage() {
 
   if (!orders.length) {
     return (
-      <Container className="py-20 text-center text-gray-500">
-        You don&apos;t have any orders yet.
+      <Container className="py-24 md:py-36">
+        <h1 className="display text-5xl md:text-7xl">No orders yet</h1>
+        <Link href="/new-collection" className="btn mt-8">See what&apos;s new</Link>
       </Container>
     );
   }
 
   return (
-    <Container className="py-14">
-      <h1 className="text-3xl font-semibold text-gray-900 mb-8">My Orders</h1>
+    <Container className="py-12 md:py-20">
+      <h1 className="display mb-10 text-5xl md:text-7xl">My orders</h1>
 
       <div className="space-y-6">
         {orders.map((order) => {
@@ -154,14 +157,14 @@ export default function OrdersPage() {
           return (
             <div
               key={order.id}
-              className="rounded-3xl border border-black/10 bg-white p-6 shadow-sm"
+              className="rise border border-line p-6"
             >
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-black/5 pb-4">
                 <div>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-[15px] text-soft">
                     Order #{order.id.slice(0, 8)}
                   </p>
-                  <p className="mt-1 text-sm text-gray-600">
+                  <p className="mt-1 text-base text-soft">
                     {new Date(order.createdAt).toLocaleDateString("en-US", {
                       day: "2-digit",
                       month: "long",
@@ -174,13 +177,13 @@ export default function OrdersPage() {
 
                 <div className="flex items-center gap-4">
                   <span
-                    className={`rounded-full border px-3 py-1 text-xs font-medium ${status.className}`}
+                    className={`border px-3 py-1 text-[15px] font-medium ${status.className}`}
                   >
                     {status.label}
                   </span>
                   <div className="text-right">
-                    <p className="text-xs text-gray-400">Total</p>
-                    <p className="text-lg font-semibold text-gray-900">
+                    <p className="text-[15px] text-soft">Total</p>
+                    <p className="text-lg font-semibold text-ink">
                       ${(order.totalCents / 100).toFixed(2)}
                     </p>
                   </div>
@@ -190,7 +193,7 @@ export default function OrdersPage() {
               <div className="mt-4 space-y-3">
                 {order.items.map((item, idx) => (
                   <div key={idx} className="flex items-center gap-4">
-                    <div className="relative h-16 w-14 flex-shrink-0 overflow-hidden rounded-xl bg-gray-100">
+                    <div className="relative h-16 w-14 flex-shrink-0 overflow-hidden bg-mist">
                       {item.src && (
                         <Image
                           src={item.src}
@@ -202,14 +205,14 @@ export default function OrdersPage() {
                       )}
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-gray-900">
+                      <p className="text-base font-medium text-ink">
                         {item.title}
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-[15px] text-soft">
                         Size: {item.sizeLabel} · Qty: {item.quantity}
                       </p>
                     </div>
-                    <p className="text-sm font-semibold text-gray-900">
+                    <p className="text-base font-semibold text-ink">
                       $
                       {((item.unitPriceCents * item.quantity) / 100).toFixed(2)}
                     </p>
@@ -218,7 +221,7 @@ export default function OrdersPage() {
               </div>
 
               <div className="mt-4 flex items-center justify-between">
-                <p className="text-xs text-gray-400">
+                <p className="text-[15px] text-soft">
                   Total items: {totalQuantity}
                 </p>
 
@@ -227,7 +230,7 @@ export default function OrdersPage() {
                     type="button"
                     onClick={() => handleCancel(order.id)}
                     disabled={cancellingId === order.id}
-                    className="rounded-xl cursor-pointer border border-red-200 bg-red-50 px-4 py-2 text-xs font-medium text-red-600 hover:bg-red-100 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="min-h-11 cursor-pointer border border-red-200 bg-red-50 px-4 py-2 text-[15px] font-medium text-red-600 hover:bg-red-100 transition disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {cancellingId === order.id
                       ? "Cancelling..."

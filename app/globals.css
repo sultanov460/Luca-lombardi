@@ -1,61 +1,344 @@
 @import "tailwindcss";
 
-.bg-hero {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url("https://images.pexels.com/photos/325876/pexels-photo-325876.jpeg");
-
-  background-position: center;
-  background-size: cover;
-  height: 60vh;
+@theme {
+  --color-ink: #121722;
+  --color-soft: #5b6170;
+  --color-line: #dcdee3;
+  --color-mist: #f1f2f4;
+  --color-wine: #6e1628;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, serif;
+  --ease-lux: cubic-bezier(0.22, 0.8, 0.2, 1);
 }
 
-.bg-women {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url("/women-collection.png");
-  background-position: center;
-  background-size: cover;
-  height: 60vh;
+:root {
+  --gutter: clamp(1.25rem, 3.5vw, 3.5rem);
 }
 
-.bg-men {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url("/men-collection.png");
-  background-position: center;
-  background-size: cover;
-  height: 60vh;
+body {
+  @apply bg-white font-sans text-base text-ink;
 }
 
-.bg-newCollection {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url("/new-collection.png");
-  background-position: center;
-  background-size: cover;
-  height: 60vh;
+::selection {
+  background: var(--color-wine);
+  color: #fff;
 }
 
-.bg-sunglasses {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url("/sunglasses/sunglasses-collection.png");
-  background-position: center;
-  background-size: cover;
-  height: 60vh;
+:focus-visible {
+  outline: 2px solid var(--color-wine);
+  outline-offset: 3px;
 }
 
-.form-control {
-  @apply !bg-[#f2f2f2] !py-3 !px-2 !rounded-xl !border-none !pl-12 !h-12 !w-max;
+button,
+select,
+summary {
+  cursor: pointer;
 }
 
-.flag-dropdown {
-  @apply !bg-transparent !border-none;
+@utility gutter {
+  padding-inline: var(--gutter);
 }
 
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
-  opacity: 1; /* force visible */
-  display: block; /* ensure it is displayed */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 450;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@utility no-bar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding-inline: 1.9rem;
+  background: var(--color-ink);
+  color: #fff;
+  font-weight: 550;
+  transition: opacity 0.3s;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-wine);
+    transform: translateY(101%);
+    transition: transform 0.55s var(--ease-lux);
+  }
+  &:hover::before,
+  &:focus-visible::before {
+    transform: none;
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+@utility link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px
+    no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.45s var(--ease-lux);
+  &:hover {
+    background-size: 0 1px;
+    background-position: 100% 100%;
+  }
+}
+
+@utility nav-link {
+  background: linear-gradient(currentColor, currentColor) 100% 85% / 0 1px
+    no-repeat;
+  transition: background-size 0.45s var(--ease-lux);
+  &:hover,
+  &[aria-current="page"] {
+    background-size: 100% 1px;
+    background-position: 0 85%;
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-mist);
+  border: 1px solid transparent;
+  outline: none;
+  transition: border-color 0.25s, background-color 0.25s;
+  &:focus {
+    background: #fff;
+    border-color: var(--color-ink);
+  }
+  &::placeholder {
+    color: var(--color-soft);
+  }
+}
+
+@utility alert-error {
+  border-left: 3px solid var(--color-wine);
+  background: #fbf0f2;
+  padding: 0.75rem 1rem;
+  color: var(--color-wine);
+}
+
+/* Entrances */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@keyframes unveil {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.18);
+  }
+}
+.rise {
+  animation: rise 0.9s var(--ease-lux) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+.unveil {
+  animation: unveil 1.2s var(--ease-lux) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+.unveil img {
+  animation: settle 1.8s var(--ease-lux) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+.line-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+  vertical-align: top;
+}
+.line-mask > span {
+  display: inline-block;
+  animation: line-up 1s var(--ease-lux) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+/* Home page panels: the one you point at opens up. */
+.panels {
+  display: grid;
+  gap: 0.5rem;
+}
+.panel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 58vw;
+  color: #fff;
+}
+.panel img {
+  transition: scale 1.4s var(--ease-lux);
+}
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgb(10 12 18 / 0.75));
+}
+.panel-text {
+  position: absolute;
+  z-index: 1;
+  inset: auto 1.5rem 1.25rem;
+}
+@media (min-width: 768px) {
+  .panels {
+    display: flex;
+    height: clamp(420px, 66svh, 780px);
+  }
+  .panel {
+    flex: 1 1 0;
+    height: auto;
+    min-width: 0;
+    transition: flex-grow 0.9s var(--ease-lux);
+  }
+  .panels:not(:hover):not(:focus-within) .panel:first-child,
+  .panel:hover,
+  .panel:focus-visible {
+    flex-grow: 2.3;
+  }
+  .panel:hover img {
+    scale: 1.04;
+  }
+  .panel-more {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s, transform 0.6s var(--ease-lux);
+    white-space: nowrap;
+  }
+  .panels:not(:hover):not(:focus-within) .panel:first-child .panel-more,
+  .panel:hover .panel-more,
+  .panel:focus-visible .panel-more {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.25s;
+  }
+}
+
+/* Scroll-driven motion, without JS. Other browsers show content as is. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+    @keyframes pan {
+      from {
+        transform: translateY(-7%);
+      }
+      to {
+        transform: translateY(7%);
+      }
+    }
+    .parallax img {
+      scale: 1.16;
+      animation: pan linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+/* Dialogs used as side sheets */
+.sheet {
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  height: 100dvh;
+  background: #fff;
+  color: var(--color-ink);
+  transition:
+    translate 0.6s var(--ease-lux),
+    display 0.6s allow-discrete,
+    overlay 0.6s allow-discrete;
+  translate: var(--from) 0;
+}
+.sheet[open] {
+  translate: 0 0;
+}
+.sheet::backdrop {
+  background: rgb(10 12 18 / 0);
+  transition:
+    background-color 0.6s,
+    display 0.6s allow-discrete,
+    overlay 0.6s allow-discrete;
+}
+.sheet[open]::backdrop {
+  background: rgb(10 12 18 / 0.5);
+}
+@starting-style {
+  .sheet[open] {
+    translate: var(--from) 0;
+  }
+  .sheet[open]::backdrop {
+    background: rgb(10 12 18 / 0);
+  }
+}
+
+@keyframes beat {
+  40% {
+    transform: scale(1.35);
+  }
+}
+.beat {
+  animation: beat 0.45s var(--ease-lux);
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.draw path {
+  stroke-dasharray: 1;
+  animation: draw 0.9s 0.3s var(--ease-lux) both;
+}
+
+/* react-phone-input-2 */
+.react-tel-input .form-control {
+  @apply !h-13 !w-full !rounded-none !border-transparent !bg-mist !pl-14 !font-sans !text-base;
+}
+.react-tel-input .form-control:focus {
+  @apply !border-ink !bg-white;
+}
+.react-tel-input .flag-dropdown {
+  @apply !border-none !bg-transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  .sheet::backdrop {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }

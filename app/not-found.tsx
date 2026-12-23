@@ -1,10 +1,16 @@
+import Link from "next/link";
+import { Container } from "@/components/Container";
+
 export default function NotFound() {
   return (
-    <div className="h-screen flex flex-col items-center mt-40">
-      <h1 className="text-8xl text-slate-800 font-bold border-b pb-2.5 mb-10">
-        404
-      </h1>
-      <h5 className="text-2xl font-medium">Page not found.</h5>
-    </div>
+    <Container className="py-24 md:py-36">
+      <h1 className="display text-5xl md:text-8xl">This page is out of season</h1>
+      <p className="mt-5 max-w-[44ch] text-lg text-soft">
+        The address is wrong, or the piece is no longer in the collection.
+      </p>
+      <Link href="/new-collection" className="btn mt-8">
+        See what&apos;s new
+      </Link>
+    </Container>
   );
 }

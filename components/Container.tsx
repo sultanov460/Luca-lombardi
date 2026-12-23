@@ -7,10 +7,8 @@ interface ContainerProps {
   id?: string;
 }
 
-export const Container = ({ children, className, id }: ContainerProps) => {
-  return (
-    <div className={clsx("max-w-375 mx-auto px-3", className)} id={id || ""}>
-      {children}
-    </div>
-  );
-};
+export const Container = ({ children, className, id }: ContainerProps) => (
+  <div className={clsx("gutter mx-auto max-w-[1680px]", className)} id={id}>
+    {children}
+  </div>
+);

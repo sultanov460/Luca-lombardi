@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/new-collection",
     "/about",
     "/contact",
+    "/terms-of-service",
+    "/privacy-policy",
   ];
 
   return routes.map((route) => ({

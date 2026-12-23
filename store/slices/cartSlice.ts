@@ -51,10 +51,7 @@ export const cartSlice = createSlice({
         (item) => item.id === id && item.sizes[0].id === sizeId,
       );
 
-      if (!item) {
-        console.log("No");
-        return;
-      }
+      if (!item) return;
 
       if (item.quantity > 1) {
         item.quantity -= 1;
