@@ -80,7 +80,7 @@ export const ForgotForm = () => {
             )}
 
             {successMessage && (
-              <div className="rounded-xl border border-green-200 bg-green-50 p-3 text-sm text-green-700">
+              <div className="border-l-3 border-olive bg-mist px-4 py-3">
                 {successMessage}
               </div>
             )}

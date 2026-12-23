@@ -74,7 +74,7 @@ export const Catalog = ({ catalogData }: { catalogData: Product[] }) => {
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as Sort)}
-              className="h-11 appearance-none border border-line bg-white pr-10 pl-4 font-medium transition-colors hover:border-ink"
+              className="h-11 appearance-none border border-line bg-paper pr-10 pl-4 font-medium transition-colors hover:border-ink"
             >
               {Object.entries(SORTS).map(([key, label]) => (
                 <option key={key} value={key}>

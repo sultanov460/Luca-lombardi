@@ -18,12 +18,7 @@ export default async function Page() {
       <CollectionHeader
         title="Sunglasses"
         description="Acetate and metal frames that finish the look in any season."
-        scene={{
-          src: "/sunglasses/sunglasses-collection.png",
-          focus: [0.5, 0.5],
-          color: "#a8374b",
-          weather: { dust: 0.8 },
-        }}
+        src="/sunglasses/sunglasses-collection.png"
       />
       <Catalog catalogData={await getProductsByCollection("sunglasses-collection")} />
     </>

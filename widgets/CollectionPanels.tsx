@@ -3,16 +3,16 @@ import Link from "next/link";
 import { FiArrowRight } from "react-icons/fi";
 
 const panels = [
-  { title: "Women", href: "/women-collection", src: "/women/satin-blouse.png", position: "50% 20%", color: "#7d1128" },
-  { title: "Men", href: "/men-collection", src: "/men/premium-black.png", position: "58% 20%", color: "#8a4a08" },
-  { title: "Sunglasses", href: "/sunglasses-collection", src: "/sunglasses/sunglasses-harper.png", position: "50% 20%", color: "#b04a55" },
-  { title: "New in", href: "/new-collection", src: "/women/trench-coat.png", position: "50% 20%", color: "#14306b" },
+  { title: "Women", href: "/women-collection", src: "/women/satin-blouse.png", position: "50% 20%", color: "#5a1220" },
+  { title: "Men", href: "/men-collection", src: "/men/premium-black.png", position: "58% 20%", color: "#4d2a10" },
+  { title: "Sunglasses", href: "/sunglasses-collection", src: "/sunglasses/sunglasses-harper.png", position: "50% 20%", color: "#7a4030" },
+  { title: "New in", href: "/new-collection", src: "/women/midi-dress.png", position: "50% 20%", color: "#5b3a1d" },
 ];
 
 export const CollectionPanels = () => (
   <section className="gutter py-16 md:py-24">
-    <h2 className="display reveal mb-8 text-[clamp(3.1rem,7.7vw,9.5rem)] md:mb-10 md:whitespace-nowrap">
-      Timeless luxury, redefined
+    <h2 className="display reveal mb-8 text-5xl md:mb-10 md:text-7xl">
+      The collections
     </h2>
     <nav aria-label="Collections" className="panels">
       {panels.map((p) => (

@@ -18,12 +18,7 @@ export default async function Page() {
       <CollectionHeader
         title="Men"
         description="Overcoats, bombers and knitwear with clean lines, made to be worn together."
-        scene={{
-          src: "/men-collection.png",
-          focus: [0.5, 0.5],
-          color: "#5a2a06",
-          weather: { rain: 0.8 },
-        }}
+        src="/men-collection.png"
       />
       <Catalog catalogData={await getProductsByCollection("men-collection")} />
     </>

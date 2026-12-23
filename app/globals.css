@@ -1,10 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #121722;
-  --color-soft: #5b6170;
-  --color-line: #dcdee3;
-  --color-mist: #f1f2f4;
+  /* A warm palette: "white" is cream, and the page itself is oat. */
+  --color-white: #f8efe2;
+  --color-paper: #ecdfcc;
+  --color-mist: #dfcdb4;
+  --color-line: #cbb698;
+  --color-ink: #2b1c15;
+  --color-soft: #664e3e;
+  --color-olive: #3b3b25;
+  --color-cognac: #6d3c1f;
   --color-wine: #6e1628;
   --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
   --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, serif;
@@ -16,12 +21,12 @@
 }
 
 body {
-  @apply bg-white font-sans text-base text-ink;
+  @apply bg-paper font-sans text-base text-ink;
 }
 
 ::selection {
   background: var(--color-wine);
-  color: #fff;
+  color: var(--color-white);
 }
 
 :focus-visible {
@@ -65,7 +70,7 @@ summary {
   min-height: 3.25rem;
   padding-inline: 1.9rem;
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-white);
   font-weight: 550;
   transition: opacity 0.3s;
   &::before {
@@ -88,11 +93,11 @@ summary {
 }
 
 @utility btn-light {
-  background: #fff;
+  background: var(--color-white);
   color: var(--color-ink);
   &:hover,
   &:focus-visible {
-    color: #fff;
+    color: var(--color-white);
   }
 }
 
@@ -127,7 +132,7 @@ summary {
   outline: none;
   transition: border-color 0.25s, background-color 0.25s;
   &:focus {
-    background: #fff;
+    background: var(--color-white);
     border-color: var(--color-ink);
   }
   &::placeholder {
@@ -137,7 +142,7 @@ summary {
 
 @utility alert-error {
   border-left: 3px solid var(--color-wine);
-  background: #fbf0f2;
+  background: #f0d9cf;
   padding: 0.75rem 1rem;
   color: var(--color-wine);
 }
@@ -146,15 +151,12 @@ summary {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(32px);
+    transform: translateY(18px);
   }
 }
-@keyframes unveil {
+@keyframes fade {
   from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0);
+    opacity: 0;
   }
 }
 @keyframes line-up {
@@ -162,22 +164,13 @@ summary {
     transform: translateY(110%);
   }
 }
-@keyframes settle {
-  from {
-    transform: scale(1.18);
-  }
-}
 .rise {
   animation: rise 0.9s var(--ease-lux) both;
   animation-delay: calc(var(--i, 0) * 90ms);
 }
 .unveil {
-  animation: unveil 1.2s var(--ease-lux) both;
-  animation-delay: calc(var(--i, 0) * 110ms);
-}
-.unveil img {
-  animation: settle 1.8s var(--ease-lux) both;
-  animation-delay: calc(var(--i, 0) * 110ms);
+  animation: fade 1.1s ease-out both;
+  animation-delay: calc(var(--i, 0) * 120ms);
 }
 .line-mask {
   display: inline-block;
@@ -192,6 +185,20 @@ summary {
   animation-delay: calc(var(--i, 0) * 90ms);
 }
 
+/* Photos in the first screen: the other one steps back on hover. */
+.duo > a {
+  transition: filter 0.7s ease;
+}
+.duo img {
+  transition: scale 1.4s var(--ease-lux);
+}
+.duo:hover > a:not(:hover) {
+  filter: brightness(0.62);
+}
+.duo > a:hover img {
+  scale: 1.04;
+}
+
 /* Home page panels: the one you point at opens up. */
 .panels {
   display: grid;
@@ -202,7 +209,7 @@ summary {
   display: block;
   overflow: hidden;
   height: 58vw;
-  color: #fff;
+  color: var(--color-white);
 }
 .panel img {
   transition: scale 1.4s var(--ease-lux);
@@ -211,7 +218,7 @@ summary {
   content: "";
   position: absolute;
   inset: 35% 0 0;
-  background: linear-gradient(transparent, var(--panel, #0a0c12));
+  background: linear-gradient(transparent, var(--panel, #1d120d));
 }
 .panel-text {
   position: absolute;
@@ -232,7 +239,7 @@ summary {
   .panels:not(:hover):not(:focus-within) .panel:first-child,
   .panel:hover,
   .panel:focus-visible {
-    flex-grow: 2.3;
+    flex-grow: 1.7;
   }
   .panel:hover img {
     scale: 1.04;
@@ -262,92 +269,18 @@ summary {
     }
     @keyframes pan {
       from {
-        transform: translateY(-7%);
+        transform: translateY(-4%);
       }
       to {
-        transform: translateY(7%);
+        transform: translateY(4%);
       }
     }
     .parallax img {
-      scale: 1.16;
+      scale: 1.1;
       animation: pan linear both;
       animation-timeline: view();
     }
   }
-}
-
-/* Hero scenes */
-@keyframes fill {
-  from {
-    transform: scaleX(0);
-  }
-}
-.scene-progress {
-  transform-origin: left;
-  animation: fill 8s linear both;
-}
-.is-paused .scene-progress {
-  animation-play-state: paused;
-}
-.scene-still {
-  mask-image: linear-gradient(#000 45%, transparent);
-}
-@media (min-width: 768px) {
-  .scene-still {
-    mask-image: linear-gradient(90deg, transparent, #000 50%);
-  }
-}
-
-/* Tinted lens. Until it is moved, it glides over the photo by itself. */
-@property --x {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 50%;
-}
-@property --y {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 55%;
-}
-@keyframes glide {
-  from {
-    --x: 22%;
-    --y: 62%;
-  }
-  50% {
-    --y: 45%;
-  }
-  to {
-    --x: 78%;
-    --y: 64%;
-  }
-}
-.lens-box {
-  --r: clamp(95px, 17vw, 250px);
-  animation: glide 7s ease-in-out infinite alternate;
-  transition:
-    --x 0.25s ease-out,
-    --y 0.25s ease-out;
-}
-.lens-box[style] {
-  animation: none;
-}
-.lens {
-  clip-path: circle(var(--r) at var(--x) var(--y));
-}
-.lens-rim {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: calc(var(--r) * 2);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border: clamp(5px, 0.7vw, 10px) solid var(--color-ink);
-  border-radius: 50%;
-  box-shadow:
-    0 24px 60px rgb(0 0 0 / 0.35),
-    inset 14px 18px 30px rgb(255 255 255 / 0.35);
-  pointer-events: none;
 }
 
 /* Dialogs used as side sheets */
@@ -356,7 +289,7 @@ summary {
   max-width: none;
   max-height: none;
   height: 100dvh;
-  background: #fff;
+  background: var(--color-paper);
   color: var(--color-ink);
   transition:
     translate 0.6s var(--ease-lux),
@@ -368,21 +301,21 @@ summary {
   translate: 0 0;
 }
 .sheet::backdrop {
-  background: rgb(10 12 18 / 0);
+  background: rgb(29 18 13 / 0);
   transition:
     background-color 0.6s,
     display 0.6s allow-discrete,
     overlay 0.6s allow-discrete;
 }
 .sheet[open]::backdrop {
-  background: rgb(10 12 18 / 0.5);
+  background: rgb(29 18 13 / 0.5);
 }
 @starting-style {
   .sheet[open] {
     translate: var(--from) 0;
   }
   .sheet[open]::backdrop {
-    background: rgb(10 12 18 / 0);
+    background: rgb(29 18 13 / 0);
   }
 }
 

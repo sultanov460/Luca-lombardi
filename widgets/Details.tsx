@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { PointerEvent, SyntheticEvent, useState } from "react";
+import { PointerEvent, useState } from "react";
 import { Rail } from "@/components/Rail";
 import { SizeSelector } from "@/components/SizeSelector";
 import { WishlistButton } from "@/components/WishlistButton";
@@ -12,36 +12,6 @@ import { addToCart } from "@/store/slices/cartSlice";
 import { setCartOpen } from "@/store/slices/uiSlice";
 import { Product } from "@/types/product";
 import { ProductCard } from "./ProductCard";
-
-/** A pale version of the photo's dominant colour, for the page background. */
-function readTint(img: HTMLImageElement): string | null {
-  const size = 24;
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = size;
-  const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  if (!ctx) return null;
-  ctx.drawImage(img, 0, 0, size, size);
-  const { data } = ctx.getImageData(0, 0, size, size);
-  let x = 0;
-  let y = 0;
-  let total = 0;
-  for (let i = 0; i < data.length; i += 4) {
-    const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
-    const max = Math.max(r, g, b);
-    const chroma = max - Math.min(r, g, b);
-    if (chroma < 12) continue;
-    const hue =
-      (max === r ? (g - b) / chroma : max === g ? 2 + (b - r) / chroma : 4 + (r - g) / chroma) *
-      (Math.PI / 3);
-    x += Math.cos(hue) * chroma;
-    y += Math.sin(hue) * chroma;
-    total += chroma;
-  }
-  if (!total) return null;
-  const strength = Math.min(1, total / (size * size) / 40);
-  const hue = Math.round((Math.atan2(y, x) * 180) / Math.PI);
-  return `hsl(${hue} ${Math.round(20 + strength * 45)}% ${Math.round(94 - strength * 9)}%)`;
-}
 
 interface DetailsProps {
   product: Product;
@@ -55,7 +25,6 @@ export default function Details({ product, related }: DetailsProps) {
     available.length === 1 ? available[0].id : null,
   );
   const [sizeError, setSizeError] = useState(false);
-  const [tint, setTint] = useState<string | null>(null);
   const [zoom, setZoom] = useState<string | null>(null);
 
   const handleAddToCart = () => {
@@ -74,10 +43,7 @@ export default function Details({ product, related }: DetailsProps) {
   };
 
   return (
-    <div
-      className="pb-24 transition-colors duration-1000 md:pb-32"
-      style={{ backgroundColor: tint ?? undefined }}
-    >
+    <div className="pb-24 md:pb-32">
       <div className="lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-start">
         <div
           onPointerMove={followPointer}
@@ -87,7 +53,7 @@ export default function Details({ product, related }: DetailsProps) {
           <div
             className="absolute inset-0 transition-transform duration-500 ease-lux"
             style={{
-              transform: zoom ? "scale(1.9)" : undefined,
+              transform: zoom ? "scale(1.6)" : undefined,
               transformOrigin: zoom ?? "center",
             }}
           >
@@ -96,9 +62,6 @@ export default function Details({ product, related }: DetailsProps) {
               alt={product.title}
               fill
               priority
-              onLoad={(e: SyntheticEvent<HTMLImageElement>) =>
-                setTint(readTint(e.currentTarget))
-              }
               sizes="(min-width: 1024px) 100vw, 100vw"
               className="object-cover object-top"
             />

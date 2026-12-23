@@ -62,7 +62,7 @@ export const Navbar = () => {
       <p className="bg-ink px-4 py-2 text-center text-[15px] text-white">
         Free shipping, easy returns and exchanges
       </p>
-      <header className="sticky top-0 z-30 border-b border-line bg-white">
+      <header className="sticky top-0 z-30 border-b border-line bg-paper">
         <div className="gutter grid h-20 grid-cols-[1fr_auto_1fr] items-center">
           <nav aria-label="Main" className="hidden gap-7 lg:flex">
             {COLLECTIONS.map((c) => (

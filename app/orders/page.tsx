@@ -33,19 +33,19 @@ const statusLabels: Record<
 > = {
   pending: {
     label: "Awaiting payment",
-    className: "bg-amber-50 text-amber-700 border-amber-200",
+    className: "border-cognac/40 text-cognac",
   },
   paid: {
     label: "Paid",
-    className: "bg-green-50 text-green-700 border-green-200",
+    className: "border-olive bg-olive text-white",
   },
   expired: {
     label: "Expired",
-    className: "bg-red-50 text-red-700 border-red-200",
+    className: "border-wine/40 text-wine",
   },
   cancelled: {
     label: "Cancelled",
-    className: "bg-gray-100 text-soft border-gray-200",
+    className: "border-line text-soft",
   },
 };
 
@@ -129,7 +129,7 @@ export default function OrdersPage() {
 
   if (error) {
     return (
-      <Container className="py-20 text-center text-red-500">{error}</Container>
+      <Container className="py-20 text-center text-wine">{error}</Container>
     );
   }
 
@@ -230,7 +230,7 @@ export default function OrdersPage() {
                     type="button"
                     onClick={() => handleCancel(order.id)}
                     disabled={cancellingId === order.id}
-                    className="min-h-11 cursor-pointer border border-red-200 bg-red-50 px-4 py-2 text-[15px] font-medium text-red-600 hover:bg-red-100 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="min-h-11 cursor-pointer border border-wine/40 px-4 py-2 text-[15px] font-medium text-wine hover:bg-wine hover:text-white transition disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {cancellingId === order.id
                       ? "Cancelling..."
