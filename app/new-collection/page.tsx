@@ -1,42 +1,25 @@
-import { getProductsByCollection } from "@/lib/products";
-import Banner from "@/widgets/Banner";
-import NewCollectionList from "@/widgets/NewCollection";
 import { Metadata } from "next";
+import { getAllProducts } from "@/lib/products";
+import { Catalog } from "@/widgets/Catalog";
+import { CollectionHeader } from "@/widgets/CollectionHeader";
+
+const description =
+  "The latest pieces for women and men, and new frames to go with them.";
 
 export const metadata: Metadata = {
-  title: "New Collection",
+  title: "New in",
+  description,
+  alternates: { canonical: "/new-collection" },
 };
 
+export const revalidate = 300;
+
 export default async function NewCollectionPage() {
-  const [menCatalog, womenCatalog, sunglassesCatalog] = await Promise.all([
-    getProductsByCollection("men-collection"),
-    getProductsByCollection("women-collection"),
-    getProductsByCollection("sunglasses-collection"),
-  ]);
-
+  const products = (await getAllProducts()).filter((p) => p.isNew);
   return (
-    <div>
-      <Banner
-        title="New Collection"
-        description="A new collection shaped by modern elegance — contemporary pieces for men and women, crafted with attention to detail and form."
-        bgClass="bg-newCollection"
-      />
-
-      <NewCollectionList
-        title="For men"
-        delay={3000}
-        collections={menCatalog}
-      />
-      <NewCollectionList
-        title="For wooman"
-        delay={3500}
-        collections={womenCatalog}
-      />
-      <NewCollectionList
-        title="Sunglasses"
-        delay={4000}
-        collections={sunglassesCatalog}
-      />
-    </div>
+    <>
+      <CollectionHeader title="New in" description={description} src="/new-collection.png" />
+      <Catalog catalogData={products} />
+    </>
   );
 }

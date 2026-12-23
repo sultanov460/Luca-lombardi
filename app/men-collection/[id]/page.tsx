@@ -1,27 +1,13 @@
-import { getProductById } from "@/lib/products";
-import Details from "@/widgets/Details";
-import { Metadata } from "next";
+import { ProductPage, productMetadata } from "@/widgets/ProductPage";
 
 interface Props {
   params: Promise<{ id: string }>;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  const product = await getProductById(id);
-
-  return {
-    title: product ? product.title : "Product not found",
-  };
+export async function generateMetadata({ params }: Props) {
+  return productMetadata((await params).id);
 }
 
-export default async function MenDetailsPage({ params }: Props) {
-  const { id } = await params;
-  const product = await getProductById(id);
-
-  if (!product) {
-    return <div className="p-20 text-center">Product not found</div>;
-  }
-
-  return <Details product={product} />;
+export default async function Page({ params }: Props) {
+  return <ProductPage id={(await params).id} />;
 }

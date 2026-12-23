@@ -1,23 +1,26 @@
-import Banner from "@/widgets/Banner";
-import { Catalog } from "@/widgets/Catalog";
-import { getProductsByCollection } from "@/lib/products";
 import { Metadata } from "next";
+import { getProductsByCollection } from "@/lib/products";
+import { Catalog } from "@/widgets/Catalog";
+import { CollectionHeader } from "@/widgets/CollectionHeader";
 
 export const metadata: Metadata = {
-  title: "Women Collection",
+  title: "Women",
+  description: "Tailoring, silk and cashmere, from the first meeting to the last dance.",
+  alternates: { canonical: "/women-collection" },
 };
 
-export default async function WomenCollection() {
-  const womenCatalog = await getProductsByCollection("women-collection");
+// Refresh stock and prices every five minutes.
+export const revalidate = 300;
 
+export default async function Page() {
   return (
     <>
-      <Banner
-        title="Women Collection"
-        description="Discover curated pieces that embody heritage, craftsmanship, and quiet sophistication."
-        bgClass="bg-women"
+      <CollectionHeader
+        title="Women"
+        description="Tailoring, silk and cashmere, from the first meeting to the last dance."
+        src="/women-collection.png"
       />
-      <Catalog catalogData={womenCatalog} />
+      <Catalog catalogData={await getProductsByCollection("women-collection")} />
     </>
   );
 }

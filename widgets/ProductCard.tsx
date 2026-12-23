@@ -1,46 +1,37 @@
 "use client";
 
-import { Product } from "@/types/product";
+import Image from "next/image";
 import Link from "next/link";
+import { WishlistButton } from "@/components/WishlistButton";
+import { Product } from "@/types/product";
 
-interface Props {
-  card: Product;
-}
-
-export const ProductCard = ({ card }: Props) => {
+export const ProductCard = ({ card }: { card: Product }) => {
+  const soldOut = card.sizes?.length > 0 && card.sizes.every((s) => s.stock <= 0);
   return (
-    <div className="group">
-      <Link
-        href={`/${card.collection}/${card.id}`}
-        className="flex flex-col items-center justify-center text-center max-w-85 mx-auto"
-      >
-        {/* Image container */}
-        <div className="relative w-full overflow-hidden rounded-xl">
-          {/* Image with animation */}
-          <img
-            src={card.src}
-            alt={card.title}
-            className="h-auto xl:h-100 object-cover rounded-xl w-full shadow-2xl transition-transform duration-700 ease-out group-hover:scale-110"
-          />
-
-          {/* Enhanced NEW badge */}
-          {card.isNew && (
-            <span className="absolute top-2 left-3 bg-red-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-lg">
-              NEW
+    <article className="group relative">
+      <Link href={`/${card.collection}/${card.id}`} className="block">
+        <div className="relative aspect-4/5 overflow-hidden bg-mist">
+          {card.src && (
+            <Image
+              src={card.src}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 24vw, (min-width: 768px) 33vw, 50vw"
+              className="object-cover object-top transition-transform duration-[1.2s] ease-lux group-hover:scale-105"
+            />
+          )}
+          {(soldOut || card.isNew) && (
+            <span className={`absolute top-0 left-0 px-3 py-1.5 text-sm font-semibold ${soldOut ? "bg-white" : "bg-wine text-white"}`}>
+              {soldOut ? "Sold out" : "New"}
             </span>
           )}
         </div>
-
-        {/* Product info */}
-        <div className="flex items-center justify-between mt-4 w-full px-2">
-          <h2 className="text-sm font-medium text-neutral-900 group-hover:text-black transition-colors">
-            {card.title}
-          </h2>
-          <span className="text-sm font-semibold text-neutral-900">
-            {card.price}
-          </span>
+        <div className="mt-3 pr-11">
+          <h3 className="leading-snug font-medium">{card.title}</h3>
+          <p className="mt-1 text-soft">{card.price}</p>
         </div>
       </Link>
-    </div>
+      <WishlistButton product={card} className="absolute! right-0 bottom-1" />
+    </article>
   );
 };

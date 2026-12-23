@@ -1,5 +1,5 @@
 "use client";
-import { Container } from "@/components/Container";
+import Image from "next/image";
 import { ContactFormData, contactSchema } from "@/schemas/contact";
 import axios from "axios";
 import { ChangeEvent, FormEvent, useState } from "react";
@@ -85,87 +85,103 @@ export default function Contact() {
     }
   }
   return (
-    <div>
-      <div className="flex flex-col items-center text-center gap-5 pt-20">
-        <h1 className="text-4xl font-semibold">Get In Touch With Us!</h1>
-        <p className="max-w-150">
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium
-          aspernatur blanditiis earum expedita nobis qui repellendus tenetur
-          unde ut voluptate.
-        </p>
+    <div className="grid lg:grid-cols-2">
+      <div className="relative flex min-h-[560px] flex-col justify-end overflow-hidden bg-ink p-6 py-10 text-white md:p-12">
+        <Image
+          src="/women/turtleneck-sweater.png"
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="unveil object-cover object-[50%_10%]"
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/60 to-transparent" />
+        <div className="relative">
+          <h1 className="display text-5xl md:text-8xl">Write to us</h1>
+          <p className="mt-6 max-w-[42ch] text-lg leading-relaxed">
+            Questions about a size, an order or a return? Leave a message and we
+            will reply by email.
+          </p>
+          <p className="mt-8 flex flex-col items-start gap-3 text-lg">
+            <a className="link" href="tel:+17733036006">
+              +1 (773) 303-6006
+            </a>
+            <a className="link" href="mailto:info@lombardi.com">
+              info@lombardi.com
+            </a>
+          </p>
+        </div>
       </div>
-      <div className="pt-15 pb-30">
-        <Container>
-          <form
-            onSubmit={handleSubmit}
-            className="grid grid-cols-2 gap-8 shadow-2xl rounded-3xl p-8 w-full lg:w-140 mx-auto
-          "
-          >
-            <div className="flex flex-col relative col-span-2 lg:col-span-1">
-              <input
-                type="text"
-                className="bg-[#f2f2f2] py-3 px-2 rounded-xl outline-none"
-                placeholder="Enter your name..."
-                value={formData.name}
-                onChange={handleChange}
-                name="name"
-              />
-              {errors.name && (
-                <span className="text-red-500 text-sm">{errors.name}</span>
-              )}
-            </div>
-            <div className="col-span-2 lg:col-span-1 bg-[#f2f2f2] rounded-xl px-2">
-              <PhoneInput
-                onlyCountries={["az"]}
-                country={"az"}
-                value={formData.phone}
-                onChange={(value) =>
-                  setFormData({ ...formData, phone: `+${value}` })
-                }
-                placeholder="Enter your phone number..."
-              />
-            </div>
+      <div className="gutter flex items-center py-14 lg:py-20">
+        <form
+          onSubmit={handleSubmit}
+          className="rise grid w-full grid-cols-2 gap-5"
+        >
+          <div className="flex flex-col relative col-span-2 lg:col-span-1">
+            <input
+              type="text"
+              className="field"
+              placeholder="Name"
+              aria-label="Name"
+              value={formData.name}
+              onChange={handleChange}
+              name="name"
+            />
+            {errors.name && (
+              <span className="mt-1.5 text-wine">{errors.name}</span>
+            )}
+          </div>
+          <div className="col-span-2 lg:col-span-1">
+            <PhoneInput
+              onlyCountries={["az"]}
+              country={"az"}
+              value={formData.phone}
+              onChange={(value) =>
+                setFormData({ ...formData, phone: `+${value}` })
+              }
+              placeholder="Phone"
+            />
+          </div>
 
-            <div className="flex flex-col relative col-span-2">
-              <input
-                type="email"
-                className="bg-[#f2f2f2] py-3 px-2 rounded-xl outline-none"
-                placeholder="Enter your email..."
-                value={formData.email}
-                onChange={handleChange}
-                name="email"
-              />
-              {errors.email && (
-                <span className="text-red-500 text-sm">{errors.email}</span>
-              )}
-            </div>
-            <div className="flex flex-col gap-1 col-span-2">
-              <textarea
-                value={formData.message}
-                className="bg-[#f2f2f2] py-3 px-2 rounded-xl h-40 outline-none resize-none"
-                onChange={handleChange}
-                placeholder="Enter your message..."
-                name="message"
-              ></textarea>
-              {errors.message && (
-                <span className="text-red-500 text-sm">{errors.message}</span>
-              )}
-            </div>
-            {successMessage && (
-              <p className="text-green-500 col-span-2 text-center">
-                {successMessage}
-              </p>
+          <div className="flex flex-col relative col-span-2">
+            <input
+              type="email"
+              className="field"
+              placeholder="Email"
+              aria-label="Email"
+              value={formData.email}
+              onChange={handleChange}
+              name="email"
+            />
+            {errors.email && (
+              <span className="mt-1.5 text-wine">{errors.email}</span>
             )}
-            {errorMessage && (
-              <p className="text-red-500 col-span-2 text-center">
-                {errorMessage}
-              </p>
+          </div>
+          <div className="flex flex-col gap-1 col-span-2">
+            <textarea
+              value={formData.message}
+              className="field h-60 resize-none"
+              onChange={handleChange}
+              placeholder="Message"
+              aria-label="Message"
+              name="message"
+            ></textarea>
+            {errors.message && (
+              <span className="mt-1.5 text-wine">{errors.message}</span>
             )}
-            <button className="bg-black text-white font-medium tracking-[2px] py-3 rounded-3xl cursor-pointer">
-              {isLoading ? "Sending..." : "Send"}
-            </button>
-          </form>
-        </Container>
+          </div>
+          {successMessage && (
+            <p className="col-span-2 border-l-3 border-ink bg-mist px-4 py-3">
+              {successMessage}
+            </p>
+          )}
+          {errorMessage && (
+            <p className="alert-error col-span-2">{errorMessage}</p>
+          )}
+          <button disabled={isLoading} className="btn col-span-2">
+            {isLoading ? "Sending" : "Send message"}
+          </button>
+        </form>
       </div>
     </div>
   );

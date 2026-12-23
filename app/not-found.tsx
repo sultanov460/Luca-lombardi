@@ -1,10 +1,12 @@
+import { EmptyState } from "@/components/EmptyState";
+
 export default function NotFound() {
   return (
-    <div className="h-screen flex flex-col items-center mt-40">
-      <h1 className="text-8xl text-slate-800 font-bold border-b pb-2.5 mb-10">
-        404
-      </h1>
-      <h5 className="text-2xl font-medium">Page not found.</h5>
-    </div>
+    <EmptyState
+      title="This page is out of season"
+      text="The address is wrong, or the piece is no longer in the collection."
+      action={{ label: "See what's new", href: "/new-collection" }}
+      src="/men/beige-suede.png"
+    />
   );
 }

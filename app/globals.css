@@ -1,61 +1,443 @@
 @import "tailwindcss";
 
-.bg-hero {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url("https://images.pexels.com/photos/325876/pexels-photo-325876.jpeg");
-
-  background-position: center;
-  background-size: cover;
-  height: 60vh;
+@theme {
+  /* A warm palette: "white" is cream, and the page itself is oat. */
+  --color-white: #f8efe2;
+  --color-paper: #ecdfcc;
+  --color-mist: #dfcdb4;
+  --color-line: #cbb698;
+  --color-ink: #2b1c15;
+  --color-soft: #664e3e;
+  --color-olive: #3b3b25;
+  --color-cognac: #6d3c1f;
+  --color-wine: #6e1628;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, serif;
+  --ease-lux: cubic-bezier(0.22, 0.8, 0.2, 1);
 }
 
-.bg-women {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url("/women-collection.png");
-  background-position: center;
-  background-size: cover;
-  height: 60vh;
+:root {
+  --gutter: clamp(1.25rem, 3.5vw, 3.5rem);
 }
 
-.bg-men {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url("/men-collection.png");
-  background-position: center;
-  background-size: cover;
-  height: 60vh;
+body {
+  @apply bg-paper font-sans text-base text-ink;
 }
 
-.bg-newCollection {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url("/new-collection.png");
-  background-position: center;
-  background-size: cover;
-  height: 60vh;
+::selection {
+  background: var(--color-wine);
+  color: var(--color-white);
 }
 
-.bg-sunglasses {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url("/sunglasses/sunglasses-collection.png");
-  background-position: center;
-  background-size: cover;
-  height: 60vh;
+:focus-visible {
+  outline: 2px solid var(--color-wine);
+  outline-offset: 3px;
 }
 
-.form-control {
-  @apply !bg-[#f2f2f2] !py-3 !px-2 !rounded-xl !border-none !pl-12 !h-12 !w-max;
+button,
+select,
+summary {
+  cursor: pointer;
 }
 
-.flag-dropdown {
-  @apply !bg-transparent !border-none;
+@utility gutter {
+  padding-inline: var(--gutter);
 }
 
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
-  opacity: 1; /* force visible */
-  display: block; /* ensure it is displayed */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 450;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@utility no-bar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding-inline: 1.9rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-weight: 550;
+  transition: opacity 0.3s;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-wine);
+    transform: translateY(101%);
+    transition: transform 0.55s var(--ease-lux);
+  }
+  &:hover::before,
+  &:focus-visible::before {
+    transform: none;
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-light {
+  background: var(--color-white);
+  color: var(--color-ink);
+  &:hover,
+  &:focus-visible {
+    color: var(--color-white);
+  }
+}
+
+@utility link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px
+    no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.45s var(--ease-lux);
+  &:hover {
+    background-size: 0 1px;
+    background-position: 100% 100%;
+  }
+}
+
+@utility nav-link {
+  background: linear-gradient(currentColor, currentColor) 100% 85% / 0 1px
+    no-repeat;
+  transition: background-size 0.45s var(--ease-lux);
+  &:hover,
+  &[aria-current="page"] {
+    background-size: 100% 1px;
+    background-position: 0 85%;
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-mist);
+  border: 1px solid transparent;
+  outline: none;
+  transition: border-color 0.25s, background-color 0.25s;
+  &:focus {
+    background: var(--color-white);
+    border-color: var(--color-ink);
+  }
+  &::placeholder {
+    color: var(--color-soft);
+  }
+}
+
+@utility alert-error {
+  border-left: 3px solid var(--color-wine);
+  background: #f0d9cf;
+  padding: 0.75rem 1rem;
+  color: var(--color-wine);
+}
+
+/* Entrances */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+.rise {
+  animation: rise 0.9s var(--ease-lux) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+.unveil {
+  animation: fade 1.1s ease-out both;
+  animation-delay: calc(var(--i, 0) * 120ms);
+}
+.line-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+  vertical-align: top;
+}
+.line-mask > span {
+  display: inline-block;
+  animation: line-up 1s var(--ease-lux) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+/* First screen: photos open like curtains, then only the fire moves. */
+@property --mx {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.32;
+}
+@property --my {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.4;
+}
+.hero {
+  transition:
+    --mx 1.1s ease-out,
+    --my 1.1s ease-out;
+}
+.hero-light {
+  background: radial-gradient(
+    46rem circle at calc(var(--mx) * 100%) calc(var(--my) * 100%),
+    rgb(214 140 62 / 0.3),
+    transparent 70%
+  );
+}
+@keyframes curtain {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.35);
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  31% {
+    opacity: 0.6;
+  }
+  52% {
+    opacity: 1;
+  }
+  67% {
+    opacity: 0.55;
+  }
+  84% {
+    opacity: 0.8;
+  }
+}
+.hero-photo {
+  animation: curtain 1.5s cubic-bezier(0.7, 0, 0.15, 1) backwards;
+  animation-delay: calc(var(--i) * 180ms + 100ms);
+}
+.hero-frame {
+  position: absolute;
+  inset: 0 -3%;
+  translate: calc((0.5 - var(--mx)) * 22px * var(--depth))
+    0;
+  animation: settle 2.3s cubic-bezier(0.3, 0, 0.1, 1) backwards;
+  animation-delay: calc(var(--i) * 180ms + 100ms);
+}
+.firelight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--fire),
+    rgb(255 138 38 / 0.62),
+    rgb(255 120 30 / 0.2) 38%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  animation: flicker 5.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -2.1s);
+}
+
+/* Photos in the first screen: the other one steps back on hover. */
+.duo > a {
+  transition: filter 0.7s ease;
+}
+.duo img {
+  transition: scale 1.4s var(--ease-lux);
+}
+.duo:hover > a:not(:hover) {
+  filter: brightness(0.62);
+}
+.duo > a:hover img {
+  scale: 1.04;
+}
+
+/* Home page panels: the one you point at opens up. */
+.panels {
+  display: grid;
+  gap: 0.5rem;
+}
+.panel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 58vw;
+  color: var(--color-white);
+}
+.panel img {
+  transition: scale 1.4s var(--ease-lux);
+}
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, var(--panel, #1d120d));
+}
+.panel-text {
+  position: absolute;
+  z-index: 1;
+  inset: auto 1.5rem 1.25rem;
+}
+@media (min-width: 768px) {
+  .panels {
+    display: flex;
+    height: clamp(420px, 66svh, 780px);
+  }
+  .panel {
+    flex: 1 1 0;
+    height: auto;
+    min-width: 0;
+    transition: flex-grow 0.9s var(--ease-lux);
+  }
+  .panels:not(:hover):not(:focus-within) .panel:first-child,
+  .panel:hover,
+  .panel:focus-visible {
+    flex-grow: 1.7;
+  }
+  .panel:hover img {
+    scale: 1.04;
+  }
+  .panel-more {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s, transform 0.6s var(--ease-lux);
+    white-space: nowrap;
+  }
+  .panels:not(:hover):not(:focus-within) .panel:first-child .panel-more,
+  .panel:hover .panel-more,
+  .panel:focus-visible .panel-more {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.25s;
+  }
+}
+
+/* Scroll-driven motion, without JS. Other browsers show content as is. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+    @keyframes pan {
+      from {
+        transform: translateY(-4%);
+      }
+      to {
+        transform: translateY(4%);
+      }
+    }
+    .parallax img {
+      scale: 1.1;
+      animation: pan linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+/* Dialogs used as side sheets */
+.sheet {
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  height: 100dvh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  transition:
+    translate 0.6s var(--ease-lux),
+    display 0.6s allow-discrete,
+    overlay 0.6s allow-discrete;
+  translate: var(--from) 0;
+}
+.sheet[open] {
+  translate: 0 0;
+}
+.sheet::backdrop {
+  background: rgb(29 18 13 / 0);
+  transition:
+    background-color 0.6s,
+    display 0.6s allow-discrete,
+    overlay 0.6s allow-discrete;
+}
+.sheet[open]::backdrop {
+  background: rgb(29 18 13 / 0.5);
+}
+@starting-style {
+  .sheet[open] {
+    translate: var(--from) 0;
+  }
+  .sheet[open]::backdrop {
+    background: rgb(29 18 13 / 0);
+  }
+}
+
+@keyframes beat {
+  40% {
+    transform: scale(1.35);
+  }
+}
+.beat {
+  animation: beat 0.45s var(--ease-lux);
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.draw path {
+  stroke-dasharray: 1;
+  animation: draw 0.9s 0.3s var(--ease-lux) both;
+}
+
+/* react-phone-input-2 */
+.react-tel-input .form-control {
+  @apply !h-13 !w-full !rounded-none !border-transparent !bg-mist !pl-14 !font-sans !text-base;
+}
+.react-tel-input .form-control:focus {
+  @apply !border-ink !bg-white;
+}
+.react-tel-input .flag-dropdown {
+  @apply !border-none !bg-transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  .sheet::backdrop {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }

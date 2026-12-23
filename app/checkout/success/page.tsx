@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { FiCheckCircle, FiArrowRight, FiMail } from "react-icons/fi";
+import { Container } from "@/components/Container";
 import { useAppDispatch } from "@/store/hooks";
 import { clearCart } from "@/store/slices/cartSlice";
 
@@ -14,32 +14,22 @@ export default function SuccessPage() {
   }, [dispatch]);
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-      <div className="w-full max-w-md rounded-3xl border border-black/10 bg-white p-8 sm:p-10 text-center shadow-sm">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-50">
-          <FiCheckCircle className="h-9 w-9 text-green-600" />
-        </div>
-
-        <h1 className="mt-6 text-2xl sm:text-3xl font-semibold text-gray-900">
-          Оплата прошла успешно
-        </h1>
-        <p className="mt-3 text-gray-500 leading-relaxed">
-          Спасибо за заказ! Мы уже начали его обработку и скоро свяжемся с вами.
-        </p>
-
-        <div className="mt-6 flex items-center justify-center gap-2 rounded-2xl bg-gray-50 border border-black/5 px-4 py-3 text-sm text-gray-600">
-          <FiMail className="h-4 w-4" />
-          Чек и детали заказа отправлены на вашу почту
-        </div>
-
-        <Link
-          href="/"
-          className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-black px-6 py-3 text-sm font-medium text-white hover:opacity-90 transition"
-        >
-          Продолжить покупки
-          <FiArrowRight className="h-4 w-4" />
-        </Link>
+    <Container className="flex min-h-[75svh] flex-col items-start justify-center py-16">
+      <svg viewBox="0 0 64 64" width="88" height="88" fill="none" stroke="currentColor" strokeWidth="2" className="draw text-wine" aria-hidden>
+        <path pathLength={1} d="M32 3a29 29 0 1 1 0 58 29 29 0 0 1 0-58Z" />
+        <path pathLength={1} d="m20 33 8.5 8.5L45 24" />
+      </svg>
+      <h1 className="display rise mt-8 text-5xl md:text-8xl [--i:2]">
+        Thank you for your order
+      </h1>
+      <p className="rise mt-5 max-w-[48ch] text-lg leading-relaxed text-soft [--i:3]">
+        The payment went through. We have sent the order details to your email,
+        and you can follow the status in your account.
+      </p>
+      <div className="rise mt-9 flex flex-wrap items-center gap-6 [--i:4]">
+        <Link href="/orders" className="btn">View my orders</Link>
+        <Link href="/" className="link font-semibold">Continue shopping</Link>
       </div>
-    </div>
+    </Container>
   );
 }
