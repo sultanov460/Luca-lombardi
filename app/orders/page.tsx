@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { EmptyState } from "@/components/EmptyState";
 import { onAuthStateChanged } from "firebase/auth";
 import { firebaseAuth } from "@/lib/firebase";
 import { Container } from "@/components/Container";
@@ -120,10 +120,11 @@ export default function OrdersPage() {
 
   if (loggedOut) {
     return (
-      <Container className="py-24 md:py-36">
-        <h1 className="display text-5xl md:text-7xl">Sign in to see your orders</h1>
-        <Link href="/login?next=/orders" className="btn mt-8">Sign in</Link>
-      </Container>
+      <EmptyState
+        title="Sign in to see your orders"
+        action={{ label: "Sign in", href: "/login?next=/orders" }}
+        src="/men/corduroy-jacket.png"
+      />
     );
   }
 
@@ -135,10 +136,11 @@ export default function OrdersPage() {
 
   if (!orders.length) {
     return (
-      <Container className="py-24 md:py-36">
-        <h1 className="display text-5xl md:text-7xl">No orders yet</h1>
-        <Link href="/new-collection" className="btn mt-8">See what&apos;s new</Link>
-      </Container>
+      <EmptyState
+        title="No orders yet"
+        action={{ label: "See what's new", href: "/new-collection" }}
+        src="/men/corduroy-jacket.png"
+      />
     );
   }
 
@@ -155,10 +157,7 @@ export default function OrdersPage() {
           );
 
           return (
-            <div
-              key={order.id}
-              className="rise border border-line p-6"
-            >
+            <div key={order.id} className="rise border border-line p-6">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-black/5 pb-4">
                 <div>
                   <p className="text-[15px] text-soft">

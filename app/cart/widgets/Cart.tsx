@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { EmptyState } from "@/components/EmptyState";
 import { Container } from "@/components/Container";
 import { useCheckout } from "@/hooks/useCheckout";
 import { CartLines } from "@/widgets/CartLines";
@@ -10,15 +10,12 @@ export const Cart = () => {
 
   if (!items.length)
     return (
-      <Container className="py-24 md:py-36">
-        <h1 className="display text-5xl md:text-7xl">Your cart is empty</h1>
-        <p className="mt-5 max-w-[44ch] text-lg text-soft">
-          Pieces you add will wait here, even if you close the page.
-        </p>
-        <Link href="/new-collection" className="btn mt-8">
-          See what&apos;s new
-        </Link>
-      </Container>
+      <EmptyState
+        title="Your cart is empty"
+        text="Pieces you add will wait here, even if you close the page."
+        action={{ label: "See what's new", href: "/new-collection" }}
+        src="/men/corduroy-jacket.png"
+      />
     );
 
   return (
@@ -44,9 +41,22 @@ export const Cart = () => {
               <dd>${subtotal.toFixed(2)}</dd>
             </div>
           </dl>
-          {error && <p role="alert" className="alert-error mt-5">{error}</p>}
-          <button type="button" onClick={checkout} disabled={pending} className="btn mt-6 w-full">
-            {pending ? "Opening checkout" : signedIn ? "Checkout" : "Sign in to check out"}
+          {error && (
+            <p role="alert" className="alert-error mt-5">
+              {error}
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={checkout}
+            disabled={pending}
+            className="btn mt-6 w-full"
+          >
+            {pending
+              ? "Opening checkout"
+              : signedIn
+                ? "Checkout"
+                : "Sign in to check out"}
           </button>
           <p className="mt-4 text-center text-[15px] text-soft">
             Payment is handled by Stripe.

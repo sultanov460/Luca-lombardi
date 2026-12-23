@@ -14,7 +14,7 @@ const styles = [
 ];
 
 export const ExclusiveStyles = () => (
-  <section className="bg-mist py-20 md:py-28">
+  <section className="bg-mist py-14 md:py-20">
     <Rail heading="Exclusive styles">
       {styles.map((item) => (
         <Link key={item.href} href={item.href} className="group block">

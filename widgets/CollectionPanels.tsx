@@ -10,7 +10,7 @@ const panels = [
 ];
 
 export const CollectionPanels = () => (
-  <section className="gutter py-16 md:py-24">
+  <section className="gutter pt-12 pb-14 md:pt-16 md:pb-20">
     <h2 className="display reveal mb-8 text-5xl md:mb-10 md:text-7xl">
       The collections
     </h2>

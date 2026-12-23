@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ReactNode } from "react";
 import { Container } from "./Container";
 
@@ -7,9 +8,23 @@ interface Props {
 }
 
 export const TextPage = ({ title, sections }: Props) => (
-  <Container className="py-12 md:py-20">
-    <h1 className="display max-w-[16ch] text-5xl md:text-8xl">{title}</h1>
-    <div className="mt-12 md:mt-20">
+  <>
+    <header className="grid bg-olive text-white md:h-[62svh] md:min-h-[460px] md:grid-cols-[1.2fr_1fr]">
+      <div className="gutter flex items-end py-12">
+        <h1 className="display text-5xl lg:text-7xl xl:text-8xl">{title}</h1>
+      </div>
+      <div className="unveil relative min-h-72 overflow-hidden">
+        <Image
+          src="/women/cashmere-coat.png"
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 768px) 45vw, 100vw"
+          className="object-cover object-[50%_25%]"
+        />
+      </div>
+    </header>
+    <Container className="py-10 md:py-16">
       {sections.map((s) => (
         <section
           key={s.heading}
@@ -19,6 +34,6 @@ export const TextPage = ({ title, sections }: Props) => (
           <p className="max-w-[62ch] text-lg leading-relaxed">{s.text}</p>
         </section>
       ))}
-    </div>
-  </Container>
+    </Container>
+  </>
 );
