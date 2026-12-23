@@ -39,9 +39,9 @@ export const SizeSelector = ({
                 "h-12 min-w-12 border px-3 font-medium transition-colors duration-300",
                 isSelected
                   ? "border-ink bg-ink text-white"
-                  : "border-line hover:border-ink",
+                  : "border-ink/25 hover:border-ink",
                 soldOut &&
-                  "cursor-not-allowed! border-line! text-soft/60 line-through",
+                  "cursor-not-allowed! border-ink/15! text-soft/60 line-through",
               )}
             >
               {size.label}

@@ -18,7 +18,12 @@ export default async function NewCollectionPage() {
   const products = (await getAllProducts()).filter((p) => p.isNew);
   return (
     <>
-      <CollectionHeader title="New in" description={description} src="/new-collection.png" />
+      <CollectionHeader title="New in" description={description} scene={{
+          src: "/new-collection.png",
+          focus: [0.5, 0.5],
+          color: "#17386f",
+          weather: { snow: 0.8 },
+        }} />
       <Catalog catalogData={products} />
     </>
   );

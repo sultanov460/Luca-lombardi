@@ -26,11 +26,11 @@ const columns = [
 ];
 
 export const Footer = () => (
-  <footer className="overflow-hidden bg-ink pt-16 text-white md:pt-24">
+  <footer className="overflow-hidden bg-wine pt-16 text-white md:pt-24">
     <div className="gutter grid grid-cols-2 gap-10 md:grid-cols-3">
       {columns.map((column) => (
         <div key={column.title}>
-          <h2 className="mb-3 text-white/60">{column.title}</h2>
+          <h2 className="mb-3 text-white/75">{column.title}</h2>
           <ul>
             {column.links.map((link) => (
               <li key={link.href}>
@@ -50,7 +50,7 @@ export const Footer = () => (
     >
       Luca Lombardi
     </Link>
-    <p className="gutter py-6 text-[15px] text-white/60">
+    <p className="gutter py-6 text-[15px] text-white/75">
       © {new Date().getFullYear()} Luca Lombardi. A portfolio project by Rafiq
       Sultanov.
     </p>

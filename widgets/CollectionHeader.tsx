@@ -1,19 +1,18 @@
-import Image from "next/image";
+import { SceneCanvas } from "@/components/SceneCanvas";
+import type { Scene } from "@/lib/scenes";
 
 interface Props {
   title: string;
   description: string;
-  src: string;
+  scene: Scene;
 }
 
-export const CollectionHeader = ({ title, description, src }: Props) => (
-  <header className="relative flex h-[52svh] min-h-80 items-end overflow-hidden bg-ink text-white">
-    <div className="parallax absolute inset-0 opacity-60">
-      <Image src={src} alt="" fill priority sizes="100vw" className="object-cover" />
-    </div>
-    <div className="absolute inset-0 bg-linear-to-t from-ink/80 to-transparent" />
+export const CollectionHeader = ({ title, description, scene }: Props) => (
+  <header className="relative flex h-[58svh] min-h-96 items-end overflow-hidden text-white">
+    <SceneCanvas scenes={[scene]} full />
+    <div className="absolute inset-0 bg-linear-to-t from-black/55 to-transparent to-70%" />
     <div className="gutter relative pb-8 md:pb-12">
-      <h1 className="display text-6xl md:text-8xl">
+      <h1 className="display text-7xl md:text-[clamp(6rem,11vw,11rem)]">
         <span className="line-mask">
           <span>{title}</span>
         </span>

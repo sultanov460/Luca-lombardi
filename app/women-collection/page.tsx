@@ -18,7 +18,12 @@ export default async function Page() {
       <CollectionHeader
         title="Women"
         description="Tailoring, silk and cashmere, from the first meeting to the last dance."
-        src="/women-collection.png"
+        scene={{
+          src: "/women-collection.png",
+          focus: [0.5, 0.5],
+          color: "#6e1230",
+          weather: { dust: 0.7 },
+        }}
       />
       <Catalog catalogData={await getProductsByCollection("women-collection")} />
     </>
